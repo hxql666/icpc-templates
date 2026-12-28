@@ -1,0 +1,21 @@
+# Whitelist-based .gitignore
+# 默认忽略工作区全部文件，仅显式放行待开源的算法板子与文档，防止本地配置、依赖与隐私信息误提交
+*
+
+# 放行根目录开源文档
+!.gitignore
+!LICENSE
+!README.md
+
+# 逐层放行 algorithm/ 目录与板子源码
+!algorithm/
+!algorithm/*/
+!algorithm/*/*.cpp
+
+# 显式屏蔽编辑器配置、插件缓存与编译产物
+algorithm/.vscode/
+algorithm/.cph/
+algorithm/**/.cph/
+*.exe
+*.out
+*.o
